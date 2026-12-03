@@ -67,13 +67,23 @@
         window.requestAnimationFrame(tryRestore);
     }
 
+    // プログラムによるスクロール（Pleasanter側の描画後の位置合わせ等）で保存値を
+    // 上書きしないよう、直近のユーザー操作があった場合だけscrollを保存する
+    var USER_INPUT_WINDOW_MS = 1000;
+    var lastInputAt = 0;
+    $(window).on('wheel touchmove keydown mousedown', function () {
+        lastInputAt = Date.now();
+    });
+
     // scrollイベントは高頻度で発火するため、rAFで間引く
     var ticking = false;
     $(window).on('scroll', function () {
         if (ticking) { return; }
         ticking = true;
         window.requestAnimationFrame(function () {
-            saveScrollPosition();
+            if (Date.now() - lastInputAt < USER_INPUT_WINDOW_MS) {
+                saveScrollPosition();
+            }
             ticking = false;
         });
     });
