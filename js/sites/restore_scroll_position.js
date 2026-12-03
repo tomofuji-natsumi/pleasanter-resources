@@ -75,5 +75,24 @@
     $(window).on('beforeunload', saveScrollPosition);
 
     $(document).on('pjax:complete', restoreScrollPosition);
-    restoreScrollPosition();
+
+    // フル再読み込み（$p.transitionのlocation.href遷移）では、スクリプト評価時点で
+    // #Gridがまだ描画されていないことがある。#Gridが現れるまで監視して復元する。
+    // 現れない画面で監視が残らないよう、一定時間で打ち切る
+    var WAIT_GRID_TIMEOUT_MS = 5000;
+    function restoreWhenGridReady() {
+        if ($('#Grid').length) {
+            restoreScrollPosition();
+            return;
+        }
+        var observer = new MutationObserver(function () {
+            if (!$('#Grid').length) { return; }
+            observer.disconnect();
+            clearTimeout(timer);
+            restoreScrollPosition();
+        });
+        var timer = setTimeout(function () { observer.disconnect(); }, WAIT_GRID_TIMEOUT_MS);
+        observer.observe(document.body || document.documentElement, { childList: true, subtree: true });
+    }
+    restoreWhenGridReady();
 })();
