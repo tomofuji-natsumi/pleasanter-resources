@@ -188,89 +188,113 @@
        ========================================================= */
 
       --status-no-bg: #EEF0F3;
-      --status-no-border: #C4CAD2;
+      --status-no-border: #818994;
       --status-no-bg-hover: color-mix(in oklch, var(--status-no-bg) 95%, black);
       --status-no-border-hover: color-mix(in oklch, var(--status-no-border) 90%, black);
       --status-no-text: #3E4856;
 
-      --status-new-bg: #EAF1FE;
-      --status-new-border: #ADC6EC;
+      --status-new-bg: #E8F1FE;
+      --status-new-border: #5D89C9;
       --status-new-bg-hover: color-mix(in oklch, var(--status-new-bg) 95%, black);
       --status-new-border-hover: color-mix(in oklch, var(--status-new-border) 90%, black);
-      --status-new-text: #123467;
+      --status-new-text: #143463;
 
-      --status-preparation-bg: #FFF5DA;
-      --status-preparation-border: #E8C468;
+      --status-preparation-bg: #FDEFD2;
+      --status-preparation-border: #A8832E;
       --status-preparation-bg-hover: color-mix(in oklch, var(--status-preparation-bg) 95%, black);
       --status-preparation-border-hover: color-mix(in oklch, var(--status-preparation-border) 90%, black);
-      --status-preparation-text: #6B4C00;
+      --status-preparation-text: #453202;
 
-      --status-inprogress-bg: #DAF6EF;
-      --status-inprogress-border: #56BFAD;
+      --status-inprogress-bg: #D3F9F4;
+      --status-inprogress-border: #03998D;
       --status-inprogress-bg-hover: color-mix(in oklch, var(--status-inprogress-bg) 95%, black);
       --status-inprogress-border-hover: color-mix(in oklch, var(--status-inprogress-border) 90%, black);
-      --status-inprogress-text: #06463E;
+      --status-inprogress-text: #003F39;
 
-      --status-approval-bg: #F0E8FF;
-      --status-approval-border: #B790EC;
+      --status-approval-bg: #F2EDFF;
+      --status-approval-border: #937BC5;
       --status-approval-bg-hover: color-mix(in oklch, var(--status-approval-bg) 95%, black);
       --status-approval-border-hover: color-mix(in oklch, var(--status-approval-border) 90%, black);
-      --status-approval-text: #3C1478;
+      --status-approval-text: #3C295D;
 
-      --status-completed-bg: #E2F5E6;
-      --status-completed-border: #7BC08C;
+      --status-accepted-bg: #FEE9F7;
+      --status-accepted-border: #B56FA2;
+      --status-accepted-bg-hover: color-mix(in oklch, var(--status-accepted-bg) 95%, black);
+      --status-accepted-border-hover: color-mix(in oklch, var(--status-accepted-border) 90%, black);
+      --status-accepted-text: #512045;
+
+      --status-returned-bg: #FFECE1;
+      --status-returned-border: #BF754A;
+      --status-returned-bg-hover: color-mix(in oklch, var(--status-returned-bg) 95%, black);
+      --status-returned-border-hover: color-mix(in oklch, var(--status-returned-border) 90%, black);
+      --status-returned-text: #552605;
+
+      --status-hold-bg: #FAEEE1;
+      --status-hold-border: #9B8367;
+      --status-hold-bg-hover: color-mix(in oklch, var(--status-hold-bg) 95%, black);
+      --status-hold-border-hover: color-mix(in oklch, var(--status-hold-border) 90%, black);
+      --status-hold-text: #413321;
+
+      --status-final-bg: #EDF4D6;
+      --status-final-border: #808F3B;
+      --status-final-bg-hover: color-mix(in oklch, var(--status-final-bg) 95%, black);
+      --status-final-border-hover: color-mix(in oklch, var(--status-final-border) 90%, black);
+      --status-final-text: #323A01;
+
+      --status-completed-bg: #DDF9E4;
+      --status-completed-border: #4A9864;
       --status-completed-bg-hover: color-mix(in oklch, var(--status-completed-bg) 95%, black);
       --status-completed-border-hover: color-mix(in oklch, var(--status-completed-border) 90%, black);
-      --status-completed-text: #124D26;
+      --status-completed-text: #01411F;
 
-      --status-declined-bg: #FFE6EA;
-      --status-declined-border: #E68E97;
+      --status-declined-bg: #FFEBEB;
+      --status-declined-border: #C46D75;
       --status-declined-bg-hover: color-mix(in oklch, var(--status-declined-bg) 95%, black);
       --status-declined-border-hover: color-mix(in oklch, var(--status-declined-border) 90%, black);
-      --status-declined-text: #74151B;
+      --status-declined-text: #5B1D26;
 
       /* ランク評価専用(統一ルールの対象外) */
       --status-rank-e-bg: #F0F1F3;
-      --status-rank-e-border: #C8CDD4;
+      --status-rank-e-border: #878B92;
       --status-rank-e-bg-hover: color-mix(in oklch, var(--status-rank-e-bg) 95%, black);
       --status-rank-e-border-hover: color-mix(in oklch, var(--status-rank-e-border) 90%, black);
       --status-rank-e-text: #4A5260;
 
-      --status-rank-d-bg: #F0F4FE;
-      --status-rank-d-border: #C0CFEE;
+      --status-rank-d-bg: #F2F3FE;
+      --status-rank-d-border: #868BAA;
       --status-rank-d-bg-hover: color-mix(in oklch, var(--status-rank-d-bg) 95%, black);
       --status-rank-d-border-hover: color-mix(in oklch, var(--status-rank-d-border) 90%, black);
-      --status-rank-d-text: #1A3A7A;
+      --status-rank-d-text: #323479;
 
-      --status-rank-c-bg: #E0F8F4;
-      --status-rank-c-border: #6ACABA;
+      --status-rank-c-bg: #E0F6FE;
+      --status-rank-c-border: #3994AF;
       --status-rank-c-bg-hover: color-mix(in oklch, var(--status-rank-c-bg) 95%, black);
       --status-rank-c-border-hover: color-mix(in oklch, var(--status-rank-c-border) 90%, black);
-      --status-rank-c-text: #0A5048;
+      --status-rank-c-text: #0E4C5D;
 
-      --status-rank-b-bg: #FFF8E1;
-      --status-rank-b-border: #F0D080;
+      --status-rank-b-bg: #FFF5E2;
+      --status-rank-b-border: #BB8243;
       --status-rank-b-bg-hover: color-mix(in oklch, var(--status-rank-b-bg) 95%, black);
       --status-rank-b-border-hover: color-mix(in oklch, var(--status-rank-b-border) 90%, black);
-      --status-rank-b-text: #7A5500;
+      --status-rank-b-text: #81500F;
 
-      --status-rank-a-bg: #F3EEFF;
-      --status-rank-a-border: #C4A8F0;
+      --status-rank-a-bg: #F8EDFC;
+      --status-rank-a-border: #A979B7;
       --status-rank-a-bg-hover: color-mix(in oklch, var(--status-rank-a-bg) 95%, black);
       --status-rank-a-border-hover: color-mix(in oklch, var(--status-rank-a-border) 90%, black);
-      --status-rank-a-text: #4A1A8A;
+      --status-rank-a-text: #600875;
 
-      --status-rank-s-bg: #E8F5EC;
-      --status-rank-s-border: #90CC9E;
+      --status-rank-s-bg: #F3F2E4;
+      --status-rank-s-border: #948A46;
       --status-rank-s-bg-hover: color-mix(in oklch, var(--status-rank-s-bg) 95%, black);
       --status-rank-s-border-hover: color-mix(in oklch, var(--status-rank-s-border) 90%, black);
-      --status-rank-s-text: #1A5830;
+      --status-rank-s-text: #554B00;
 
-      --status-rank-x-bg: #FFEBEE;
-      --status-rank-x-border: #F0A0A8;
+      --status-rank-x-bg: #FFECE8;
+      --status-rank-x-border: #BF7668;
       --status-rank-x-bg-hover: color-mix(in oklch, var(--status-rank-x-bg) 95%, black);
       --status-rank-x-border-hover: color-mix(in oklch, var(--status-rank-x-border) 90%, black);
-      --status-rank-x-text: #8A1A20;
+      --status-rank-x-text: #8A1D0B;
 
     /* =========================================================
        9. カレンダー

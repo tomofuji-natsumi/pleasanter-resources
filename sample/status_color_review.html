@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ステータス色の再検討</title>
+<!-- 検討用の候補色は本ページ内の inline style で示す（実CSSの値とは別。採用時に definition.css へ反映する） -->
+<link rel="stylesheet" href="../css/definition.css">
+<link rel="stylesheet" href="../css/common/status.css">
+<style>
+  body { margin: 0; padding: 24px 16px; background: var(--bg-main); color: var(--text-main);
+         font-family: "Noto Sans JP","Yu Gothic UI","Meiryo UI",sans-serif; font-size: var(--font-size-base); }
+  main { max-width: 56rem; margin: 0 auto; }
+  h1 { font-size: var(--font-size-2xl); margin: 0 0 8px; }
+  p.note { color: var(--text-sub); margin: 0 0 24px; }
+  section { background: var(--surface-base); border: 1px solid var(--border-normal);
+            border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  h2 { font-size: var(--font-size-md); margin: 0 0 12px; }
+  h3 { font-size: var(--font-size-base); margin: 16px 0 8px; }
+  ul { margin: 0; padding-left: 1.2em; line-height: var(--line-height-relaxed); }
+  table { border-collapse: collapse; width: 100%; font-size: var(--font-size-sm); }
+  th, td { border: 1px solid var(--border-normal); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--surface-strong); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-start; }
+  .item { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .item p { margin: 0; display: inline-block; }
+  .cand { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 10px 12px;
+          background: var(--surface-soft); border-radius: 8px; margin: 8px 0; }
+  .cand .name { width: 14rem; font-weight: var(--font-weight-bold); }
+  code { font-size: var(--font-size-xs); color: var(--text-muted); }
+  small { color: var(--text-muted); font-size: var(--font-size-xs); }
+  .ok { color: #15803D; } .ng { color: #B45309; }
+  .strip { position: relative; height: 28px; margin: 16px 0 48px; border-radius: 6px;
+           background: linear-gradient(90deg in oklch, oklch(0.88 0.06 0), oklch(0.88 0.06 60), oklch(0.88 0.06 120), oklch(0.88 0.06 180), oklch(0.88 0.06 240), oklch(0.88 0.06 300), oklch(0.88 0.06 360)); }
+  .strip i b { position: absolute; top: 26px; left: 50%; transform: translateX(-50%); font-size: var(--font-size-xs);
+               font-weight: var(--font-weight-normal); line-height: var(--line-height-snug); text-align: center; white-space: nowrap; color: var(--text-muted); }
+  .strip i { position: absolute; top: 4px; width: 18px; height: 18px; margin-left: -9px;
+             border-radius: 50%; border: 2px solid var(--surface-base); }
+</style>
+</head>
+<body>
+<main>
+  <h1>ステータス色の再検討</h1>
+  <p class="note">寒色3色（新規・対応中・検収）の意図と色の見直し、保留のグレー化。数値は OKLCH で設計し、文字は背景と 10:1 前後、枠線は 3:1 以上。ここに示す色は検討用の候補値で、<code>css/definition.css</code> にはまだ反映していません。</p>
+
+  <section>
+    <h2>1. 結論</h2>
+    <ul>
+      <li><b>新規（青 258）・対応中（ティール 185）</b>：意図と合っています。色相差が約73度あり、並べても区別できます。</li>
+      <li><b>検収・受入（水色 222）</b>：寒色として妥当ですが、新規（青）・対応中（ティール）の中間にあり、<b>寒色3色が連続して近く見える</b>のが問題です。</li>
+      <li><b>採用案</b>：検収をローズ（338）に移す。保留をグレーにして 338 を空け、承認（紫 298）の隣に置くことで、「承認 → 検収」を同じ確認・承認系の近縁色として扱えます。寒色は新規・対応中の2色だけになります。</li>
+      <li><b>保留</b>：暖灰を採用。値なし（寒灰）と近く見えたため、色味を少し強め、枠線を破線にして形でも区別します（一覧・詳細・集計欄とも）。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. 寒色3色の意図と色</h2>
+    <table>
+      <tr><th>ステータス</th><th>意図</th><th>旧色（候補の基準）</th><th>相性</th></tr>
+      <tr>
+        <td>新規</td><td>これから始まる・中立</td>
+        <td><p class="status-new" style="display:inline-block;margin:0">新規</p> 青 258</td>
+        <td class="ok">◎ 中立な開始の定番</td>
+      </tr>
+      <tr>
+        <td>対応中</td><td>動いている・稼働</td>
+        <td><p class="status-inprogress" style="display:inline-block;margin:0">対応中</p> ティール 185</td>
+        <td class="ok">◎ 進行を表す色</td>
+      </tr>
+      <tr>
+        <td>検収・受入</td><td>承認に近い確認作業。完了の手前</td>
+        <td><span style="display:inline-block;padding:.13rem .37rem;border-radius:4px;background:#DBF5FF;border:1px solid #1794B5;color:#023C4B">検収中</span> 水色 222</td>
+        <td class="ng">△ 新規・対応中と同じ寒色帯で近い。承認（紫）との関連が色に出ない</td>
+      </tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>3. 検収の候補</h2>
+    <div class="cand">
+      <div class="name">A 旧：水色 222</div>
+      <span style="display:inline-block;padding:.13rem .37rem;border-radius:4px;background:#DBF5FF;border:1px solid #1794B5;color:#023C4B">検収中</span>
+      <span style="display:inline-block;padding:.13rem .37rem;border-radius:4px;background:#DBF5FF;border:1px solid #1794B5;color:#023C4B">受入確認中</span>
+      <code>#DBF5FF / #1794B5 / #023C4B</code><small>文字 10.6:1・枠線 3.1:1</small>
+    </div>
+    <div class="cand">
+      <div class="name">B 採用：ローズ 338</div>
+      <span style="display:inline-block;padding:.13rem .37rem;border-radius:4px;background:#FEE9F7;border:1px solid #B56FA2;color:#512045">検収中</span>
+      <span style="display:inline-block;padding:.13rem .37rem;border-radius:4px;background:#FEE9F7;border:1px solid #B56FA2;color:#512045">受入確認中</span>
+      <code>#FEE9F7 / #B56FA2 / #512045</code><small>文字 11.1:1・枠線 3.2:1</small>
+    </div>
+    <div class="cand">
+      <div class="name">C インディゴ 278</div>
+      <span style="display:inline-block;padding:.13rem .37rem;border-radius:4px;background:#EDEFFE;border:1px solid #7A82CB;color:#2C2E62">検収中</span>
+      <span style="display:inline-block;padding:.13rem .37rem;border-radius:4px;background:#EDEFFE;border:1px solid #7A82CB;color:#2C2E62">受入確認中</span>
+      <code>#EDEFFE / #7A82CB / #2C2E62</code><small>文字 11.0:1・枠線 3.1:1</small>
+    </div>
+    <p class="note" style="margin:8px 0 0">B は承認（紫 298）との差が 40度、完了（緑）・最終工程（黄緑）とは離れていて被りません。</p>
+  </section>
+
+  <section>
+    <h2>4. 保留の候補（グレー系）</h2>
+    <div class="cand">
+      <div class="name">A 採用：暖灰（色味強め）＋破線枠</div>
+      <span style="display:inline-block;padding:.13rem .37rem;border-radius:4px;background:#FAEEE1;border:1px dashed #9B8367;color:#413321">保留</span>
+      <span style="display:inline-block;padding:.13rem .37rem;border-radius:4px;background:#FAEEE1;border:1px dashed #9B8367;color:#413321">回答待ち</span>
+      <code>#FAEEE1 / #9B8367 / #413321</code><small>文字 10.7:1・枠線 3.1:1</small>
+    </div>
+    <div class="cand">
+      <div class="name">B 調整前：暖灰＋実線</div>
+      <span style="display:inline-block;padding:.13rem .37rem;border-radius:4px;background:#F5EFE7;border:1px solid #938574;color:#3C342A">保留</span>
+      <span style="display:inline-block;padding:.13rem .37rem;border-radius:4px;background:#F5EFE7;border:1px solid #938574;color:#3C342A">回答待ち</span>
+      <code>#F5EFE7 / #938574 / #3C342A</code><small>文字 10.7:1・枠線 3.1:1</small>
+    </div>
+    <div class="cand">
+      <div class="name">C 中立灰＋破線枠</div>
+      <span style="display:inline-block;padding:.13rem .37rem;border-radius:4px;background:#F0F0F0;border:1px dashed #878787;color:#353535">保留</span>
+      <span style="display:inline-block;padding:.13rem .37rem;border-radius:4px;background:#F0F0F0;border:1px dashed #878787;color:#353535">回答待ち</span>
+      <code>#F0F0F0 / #878787 / #353535</code><small>文字 10.8:1・枠線 3.2:1</small>
+    </div>
+    <div class="cand">
+      <div class="name">D 旧案：ローズ（低彩度）</div>
+      <span style="display:inline-block;padding:.13rem .37rem;border-radius:4px;background:#FEE9F7;border:1px solid #A9769A;color:#4C2642">保留</span>
+      <span style="display:inline-block;padding:.13rem .37rem;border-radius:4px;background:#FEE9F7;border:1px solid #A9769A;color:#4C2642">回答待ち</span>
+      <code>#FEE9F7 / #A9769A / #4C2642</code><small>文字 11.0:1・枠線 3.2:1</small>
+    </div>
+    <div class="cand">
+      <div class="name">参考：値なし</div>
+      <span style="display:inline-block;padding:.13rem .37rem;border-radius:4px;background:#EEF0F3;border:1px solid #818994;color:#3E4856">値なし</span>
+      <code>#EEF0F3 / #818994 / #3E4856</code><small>文字 8.1:1・枠線 3.1:1</small>
+    </div>
+    <p class="note" style="margin:8px 0 0">暖灰は寒灰の「値なし」と色味が違います。さらに近く見えるため、採用案では色味を強め（A）、破線枠（<code>border-style: dashed</code>）で形でも区別します。</p>
+  </section>
+
+  <section>
+    <h2>5. 全体のバランス</h2>
+    <h3>旧（検収＝水色、保留＝ローズ）</h3>
+    <div class="row">
+      <p style="margin:0;padding:.13rem .37rem;border-radius:4px;background:#E8F1FE;border:1px solid #5D89C9;color:#143463">新規（100）</p>
+      <p style="margin:0;padding:.13rem .37rem;border-radius:4px;background:#FDEFD2;border:1px solid #A8832E;color:#453202">準備・検討（200）</p>
+      <p style="margin:0;padding:.13rem .37rem;border-radius:4px;background:#D3F9F4;border:1px solid #03998D;color:#003F39">対応中（300）</p>
+      <p style="margin:0;padding:.13rem .37rem;border-radius:4px;background:#F2EDFF;border:1px solid #937BC5;color:#3C295D">承認待ち（400）</p>
+      <p style="margin:0;padding:.13rem .37rem;border-radius:4px;background:#DBF5FF;border:1px solid #1794B5;color:#023C4B">検収・受入（500）</p>
+      <p style="margin:0;padding:.13rem .37rem;border-radius:4px;background:#EDF4D6;border:1px solid #808F3B;color:#323A01">最終工程（600）</p>
+      <p style="margin:0;padding:.13rem .37rem;border-radius:4px;background:#FFECE0;border:1px solid #BD7745;color:#542700">差し戻し（700）</p>
+      <p style="margin:0;padding:.13rem .37rem;border-radius:4px;background:#FEE9F7;border:1px solid #A9769A;color:#4C2642">保留（800）</p>
+      <p style="margin:0;padding:.13rem .37rem;border-radius:4px;background:#DDF9E4;border:1px solid #4A9864;color:#01411F">完了（900）</p>
+      <p style="margin:0;padding:.13rem .37rem;border-radius:4px;background:#FFEBEB;border:1px solid #C46D75;color:#5B1D26">失注（960〜）</p>
+      <p style="margin:0;padding:.13rem .37rem;border-radius:4px;background:#EEF0F3;border:1px solid #818994;color:#3E4856">値なし</p>
+    </div>
+    <div class="strip" aria-hidden="true">
+      <i style="left:71.7%;background:#5D89C9"><b>新規<br>258°</b></i>
+      <i style="left:23.6%;background:#A8832E"><b>準備<br>85°</b></i>
+      <i style="left:51.4%;background:#03998D"><b>対応中<br>185°</b></i>
+      <i style="left:82.8%;background:#937BC5"><b>承認待ち<br>298°</b></i>
+      <i style="left:61.7%;background:#1794B5"><b>検収<br>222°</b></i>
+      <i style="left:32.8%;background:#808F3B"><b>最終工程<br>118°</b></i>
+      <i style="left:15.3%;background:#BD7745"><b>差し戻し<br>55°</b></i>
+      <i style="left:93.9%;background:#A9769A"><b>保留<br>338°</b></i>
+      <i style="left:42.5%;background:#4A9864"><b>完了<br>153°</b></i>
+      <i style="left:4.2%;background:#C46D75"><b>失注<br>15°</b></i>
+    </div>
+
+    <h3>現行案（検収＝ローズ、保留＝暖灰・破線）</h3>
+    <div class="row">
+      <p style="margin:0;padding:.13rem .37rem;border-radius:4px;background:#E8F1FE;border:1px solid #5D89C9;color:#143463">新規（100）</p>
+      <p style="margin:0;padding:.13rem .37rem;border-radius:4px;background:#FDEFD2;border:1px solid #A8832E;color:#453202">準備・検討（200）</p>
+      <p style="margin:0;padding:.13rem .37rem;border-radius:4px;background:#D3F9F4;border:1px solid #03998D;color:#003F39">対応中（300）</p>
+      <p style="margin:0;padding:.13rem .37rem;border-radius:4px;background:#F2EDFF;border:1px solid #937BC5;color:#3C295D">承認待ち（400）</p>
+      <p style="margin:0;padding:.13rem .37rem;border-radius:4px;background:#FEE9F7;border:1px solid #B56FA2;color:#512045">検収・受入（500）</p>
+      <p style="margin:0;padding:.13rem .37rem;border-radius:4px;background:#EDF4D6;border:1px solid #808F3B;color:#323A01">最終工程（600）</p>
+      <p style="margin:0;padding:.13rem .37rem;border-radius:4px;background:#FFECE1;border:1px solid #BF754A;color:#552605">差し戻し（700）</p>
+      <p style="margin:0;padding:.13rem .37rem;border-radius:4px;background:#FAEEE1;border:1px dashed #9B8367;color:#413321">保留（800）</p>
+      <p style="margin:0;padding:.13rem .37rem;border-radius:4px;background:#DDF9E4;border:1px solid #4A9864;color:#01411F">完了（900）</p>
+      <p style="margin:0;padding:.13rem .37rem;border-radius:4px;background:#FFEBEB;border:1px solid #C46D75;color:#5B1D26">失注（960〜）</p>
+      <p style="margin:0;padding:.13rem .37rem;border-radius:4px;background:#EEF0F3;border:1px solid #818994;color:#3E4856">値なし</p>
+    </div>
+    <div class="strip" aria-hidden="true">
+      <i style="left:71.7%;background:#5D89C9"><b>新規<br>258°</b></i>
+      <i style="left:23.6%;background:#A8832E"><b>準備<br>85°</b></i>
+      <i style="left:51.4%;background:#03998D"><b>対応中<br>185°</b></i>
+      <i style="left:82.8%;background:#937BC5"><b>承認待ち<br>298°</b></i>
+      <i style="left:93.9%;background:#B56FA2"><b>検収<br>338°</b></i>
+      <i style="left:32.8%;background:#808F3B"><b>最終工程<br>118°</b></i>
+      <i style="left:13.9%;background:#BF754A"><b>差し戻し<br>50°</b></i>
+      <i style="left:42.5%;background:#4A9864"><b>完了<br>153°</b></i>
+      <i style="left:4.2%;background:#C46D75"><b>失注<br>15°</b></i>
+    </div>
+    <p class="note" style="margin:8px 0 0">保留は無彩色に近いため帯には載せていません。現行は 15 / 50 / 85 / 118 / 153 / 185 / 258 / 298 / 338 の9色で、隣り合う差は 30〜73度です（185→258 の寒色帯だけ広く空きます）。</p>
+  </section>
+</main>
+</body>
+</html>

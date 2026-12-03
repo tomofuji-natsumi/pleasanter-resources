@@ -17,10 +17,13 @@
             border-radius: 8px; padding: 16px; margin-bottom: 16px; }
   h2 { font-size: var(--font-size-md); margin: 0 0 12px; }
   .row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-start; }
+  .row.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 16px; }
+  .row.grid > p { justify-self: start; }
   .item { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
   .item p { margin: 0; display: inline-block; }
   code { font-size: var(--font-size-xs); color: var(--text-muted); }
   #Aggregations { display: flex; flex-wrap: wrap; gap: 12px 16px; }
+  #Aggregations.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 16px; }
   .strip { position: relative; height: 28px; margin: 16px 0 48px; border-radius: 6px;
            background: linear-gradient(90deg in oklch, oklch(0.88 0.06 0), oklch(0.88 0.06 60), oklch(0.88 0.06 120), oklch(0.88 0.06 180), oklch(0.88 0.06 240), oklch(0.88 0.06 300), oklch(0.88 0.06 360)); }
   .strip i b { position: absolute; top: 26px; left: 50%; transform: translateX(-50%); font-size: var(--font-size-xs);
@@ -36,11 +39,15 @@
 
   <section>
     <h2>一覧・詳細画面（p.status-*）</h2>
-    <div class="row">
+    <div class="row grid">
       <div class="item"><p class="status-new">新規</p><code>.status-new（100番台）</code></div>
       <div class="item"><p class="status-preparation">検討中</p><code>.status-preparation（200番台）</code></div>
       <div class="item"><p class="status-inprogress">対応中</p><code>.status-inprogress（300番台）</code></div>
       <div class="item"><p class="status-approval">承認待ち</p><code>.status-approval（400番台）</code></div>
+      <div class="item"><p class="status-accepted">検収・受入</p><code>.status-accepted（430）</code></div>
+      <div class="item"><p class="status-returned">差し戻し</p><code>.status-returned（401）</code></div>
+      <div class="item"><p class="status-final">最終工程</p><code>.status-final（値未割当）</code></div>
+      <div class="item"><p class="status-hold">保留</p><code>.status-hold（950・破線枠）</code></div>
       <div class="item"><p class="status-completed">完了</p><code>.status-completed（900〜949）</code></div>
       <div class="item"><p style="status-declined">失注</p><code>style="status-declined"（950〜999）</code></div>
       <div class="item"><p class="status-none">値なし</p><code>上記以外（既定色）</code></div>
@@ -49,15 +56,47 @@
 
   <section>
     <h2>集計欄（#Aggregations .data.link）</h2>
-    <div id="Aggregations">
+    <div id="Aggregations" class="grid">
       <div class="item"><span class="data link" data-selector="#ViewFilters__Status" data-value="100">新規</span><code>data-value=100</code></div>
       <div class="item"><span class="data link" data-selector="#ViewFilters__Status" data-value="200">検討中</span><code>data-value=200</code></div>
       <div class="item"><span class="data link" data-selector="#ViewFilters__Status" data-value="300">対応中</span><code>data-value=300</code></div>
       <div class="item"><span class="data link" data-selector="#ViewFilters__Status" data-value="400">承認待ち</span><code>data-value=400</code></div>
+      <div class="item"><span class="data link" data-selector="#ViewFilters__Status" data-value="401">差し戻し</span><code>data-value=401</code></div>
+      <div class="item"><span class="data link" data-selector="#ViewFilters__Status" data-value="430">検収・締結待ち</span><code>data-value=430</code></div>
+      <div class="item"><span class="data link" data-selector="#ViewFilters__Status" data-value="950">保留</span><code>data-value=950</code></div>
       <div class="item"><span class="data link" data-selector="#ViewFilters__Status" data-value="900">完了</span><code>data-value=900</code></div>
       <div class="item"><span class="data link" data-selector="#ViewFilters__Status" data-value="960">失注</span><code>data-value=960</code></div>
       <div class="item"><span class="data link" data-selector="#ViewFilters__Other" data-value="1">値なし</span><code>Status 以外</code></div>
     </div>
+  </section>
+
+  <section>
+    <h2>全体のバランス（色相）</h2>
+    <div class="row grid">
+      <p class="status-new">新規（100）</p>
+      <p class="status-preparation">準備・検討（200）</p>
+      <p class="status-inprogress">対応中（300）</p>
+      <p class="status-approval">承認待ち（400）</p>
+      <p class="status-returned">差し戻し（401）</p>
+      <p class="status-accepted">検収・締結待ち（430）</p>
+      <p class="status-final">最終工程（値未割当）</p>
+      <p class="status-hold">保留（950）</p>
+      <p class="status-completed">完了（900）</p>
+      <p style="status-declined">失注（960）</p>
+      <p class="status-none">値なし</p>
+    </div>
+    <div class="strip" aria-hidden="true">
+      <i style="left:4.2%;background:var(--status-declined-border)"><b>失注<br>15°</b></i>
+      <i style="left:13.9%;background:var(--status-returned-border)"><b>差し戻し<br>50°</b></i>
+      <i style="left:23.6%;background:var(--status-preparation-border)"><b>準備<br>85°</b></i>
+      <i style="left:32.8%;background:var(--status-final-border)"><b>最終工程<br>118°</b></i>
+      <i style="left:42.5%;background:var(--status-completed-border)"><b>完了<br>153°</b></i>
+      <i style="left:51.4%;background:var(--status-inprogress-border)"><b>対応中<br>185°</b></i>
+      <i style="left:71.7%;background:var(--status-new-border)"><b>新規<br>258°</b></i>
+      <i style="left:82.8%;background:var(--status-approval-border)"><b>承認待ち<br>298°</b></i>
+      <i style="left:93.9%;background:var(--status-accepted-border)"><b>検収<br>338°</b></i>
+    </div>
+    <p class="note" style="margin:8px 0 0">帯は枠線色の色相位置（OKLCH、0〜360°）。値は枠線の16進値から算出した概算です。完了（153°）と対応中（185°）の差が約32°で、最も近い組です。保留は無彩色寄りのため帯には載せていません。</p>
   </section>
 
   <section>
@@ -74,25 +113,25 @@
   </section>
 
   <section>
-    <h2>全体のバランス（色相）</h2>
-    <div class="row">
-      <p class="status-new">新規（100）</p>
-      <p class="status-preparation">準備・検討（200）</p>
-      <p class="status-inprogress">対応中（300）</p>
-      <p class="status-approval">承認待ち（400）</p>
-      <p class="status-completed">完了（900）</p>
-      <p style="status-declined">不成立（950〜）</p>
-      <p class="status-none">値なし</p>
+    <h2>ランク評価のバランス（色相）</h2>
+    <div class="row" style="flex-wrap: nowrap;">
+      <p class="status-rank-e">E</p>
+      <p class="status-rank-d">D</p>
+      <p class="status-rank-c">C</p>
+      <p class="status-rank-b">B</p>
+      <p class="status-rank-a">A</p>
+      <p class="status-rank-s">S</p>
+      <p class="status-rank-x">X</p>
     </div>
     <div class="strip" aria-hidden="true">
-      <i style="left:3.6%;background:var(--status-declined-border)"><b>不成立<br>13°</b></i>
-      <i style="left:24.4%;background:var(--status-preparation-border)"><b>準備<br>88°</b></i>
-      <i style="left:41.9%;background:var(--status-completed-border)"><b>完了<br>151°</b></i>
-      <i style="left:50%;background:var(--status-inprogress-border)"><b>対応中<br>180°</b></i>
-      <i style="left:71.9%;background:var(--status-new-border)"><b>新規<br>259°</b></i>
-      <i style="left:84.2%;background:var(--status-approval-border)"><b>承認待ち<br>303°</b></i>
+      <i style="left:8.9%;background:var(--status-rank-x-border)"><b>X<br>32°</b></i>
+      <i style="left:18.6%;background:var(--status-rank-b-border)"><b>B<br>67°</b></i>
+      <i style="left:28.1%;background:var(--status-rank-s-border)"><b>S<br>101°</b></i>
+      <i style="left:61.4%;background:var(--status-rank-c-border)"><b>C<br>221°</b></i>
+      <i style="left:77.2%;background:var(--status-rank-d-border)"><b>D<br>278°</b></i>
+      <i style="left:88.3%;background:var(--status-rank-a-border)"><b>A<br>318°</b></i>
     </div>
-    <p class="note" style="margin:8px 0 0">帯は枠線色の色相位置（OKLCH、0〜360°）。値は枠線の16進値から算出した概算です。完了（151°）と対応中（180°）の差が約30°で、最も近い組です。</p>
+    <p class="note" style="margin:8px 0 0">ランクは統一ルール（ステータス値）の対象外の別枠です。状態の色相（15〜338°）と重ならないよう、各ランクは状態の色相の間に配置しています（最も近い状態色とも約17°以上離れています）。E は彩度が低く色相が定まらないため帯から外しています。</p>
   </section>
 </main>
 </body>

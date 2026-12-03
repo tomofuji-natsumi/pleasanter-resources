@@ -1825,6 +1825,39 @@ label.error {
 }
 
 
+/* 値単位の専用色（範囲ルールより後に置き、上書きする）
+   401 差し戻し / 430 検収・締結待ち / 950 保留（破線枠で形でも区別） */
+#Aggregations .data.link[data-selector="#ViewFilters__Status"][data-value="401"] {
+    background-color: var(--status-returned-bg);
+    border: 1px solid var(--status-returned-border);
+    color: var(--status-returned-text);
+}
+#Aggregations .data.link[data-selector="#ViewFilters__Status"][data-value="401"]:hover {
+    background-color: var(--status-returned-bg-hover);
+    border-color: var(--status-returned-border-hover);
+}
+
+#Aggregations .data.link[data-selector="#ViewFilters__Status"][data-value="430"] {
+    background-color: var(--status-accepted-bg);
+    border: 1px solid var(--status-accepted-border);
+    color: var(--status-accepted-text);
+}
+#Aggregations .data.link[data-selector="#ViewFilters__Status"][data-value="430"]:hover {
+    background-color: var(--status-accepted-bg-hover);
+    border-color: var(--status-accepted-border-hover);
+}
+
+#Aggregations .data.link[data-selector="#ViewFilters__Status"][data-value="950"] {
+    background-color: var(--status-hold-bg);
+    border: 1px dashed var(--status-hold-border);
+    color: var(--status-hold-text);
+}
+#Aggregations .data.link[data-selector="#ViewFilters__Status"][data-value="950"]:hover {
+    background-color: var(--status-hold-bg-hover);
+    border-color: var(--status-hold-border-hover);
+}
+
+
 /* ---------------------------------------------------------
    2. 一覧・詳細画面（p.status-*）
    --------------------------------------------------------- */
@@ -1918,6 +1951,51 @@ p[style="status-declined"] {
 p[style="status-declined"]:hover {
     background: var(--status-declined-bg-hover) !important;
     border-color: var(--status-declined-border-hover) !important;
+}
+
+/* 検収・締結待ち（430） */
+p.status-accepted {
+    background: var(--status-accepted-bg) !important;
+    border-color: var(--status-accepted-border) !important;
+    color: var(--status-accepted-text) !important;
+}
+p.status-accepted:hover {
+    background: var(--status-accepted-bg-hover) !important;
+    border-color: var(--status-accepted-border-hover) !important;
+}
+
+/* 差し戻し（401） */
+p.status-returned {
+    background: var(--status-returned-bg) !important;
+    border-color: var(--status-returned-border) !important;
+    color: var(--status-returned-text) !important;
+}
+p.status-returned:hover {
+    background: var(--status-returned-bg-hover) !important;
+    border-color: var(--status-returned-border-hover) !important;
+}
+
+/* 保留（950）: 破線枠 */
+p.status-hold {
+    background: var(--status-hold-bg) !important;
+    border-color: var(--status-hold-border) !important;
+    border-style: dashed !important;
+    color: var(--status-hold-text) !important;
+}
+p.status-hold:hover {
+    background: var(--status-hold-bg-hover) !important;
+    border-color: var(--status-hold-border-hover) !important;
+}
+
+/* 最終工程（値未割当。現時点で振り分けなし） */
+p.status-final {
+    background: var(--status-final-bg) !important;
+    border-color: var(--status-final-border) !important;
+    color: var(--status-final-text) !important;
+}
+p.status-final:hover {
+    background: var(--status-final-bg-hover) !important;
+    border-color: var(--status-final-border-hover) !important;
 }
 
 /* ランク評価（統一ルールの対象外・専用配色） */
