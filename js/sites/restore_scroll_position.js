@@ -50,15 +50,15 @@
         // pjax完了直後はレイアウト確定前のことがあり、1回のrAFでは文書の高さが
         // まだ足りずscrollToが暗黙にクランプされ復元位置がずれることがある（断続再現型）。
         // 数フレームに渡り、目標位置までスクロール可能になるまでリトライする
-        var RETRY_FRAMES = 10;
+        var RETRY_FRAMES = 180;
         var attempt = 0;
         function tryRestore() {
             window.scrollTo(0, top);
             attempt++;
             var reachedTarget = Math.abs(window.scrollY - top) < 1;
-            var maxScrollable = document.documentElement.scrollHeight - window.innerHeight;
-            var targetIsReachable = top <= maxScrollable + 1;
-            if (!reachedTarget && targetIsReachable && attempt < RETRY_FRAMES) {
+            // 行の描画で文書の高さが後から伸びるため、到達可能かどうかでは打ち切らない。
+            // 目標に届くか上限フレーム（約3秒）まで再試行する
+            if (!reachedTarget && attempt < RETRY_FRAMES) {
                 window.requestAnimationFrame(tryRestore);
             } else {
                 endRestore();
