@@ -16,7 +16,12 @@
         return STORAGE_PREFIX + location.pathname + location.search;
     }
 
+    // 復元完了までは保存を止める。読み込み直後の仮スクロール位置で保存値が上書きされるのを防ぐ
+    var restoring = true;
+    function endRestore() { restoring = false; }
+
     function saveScrollPosition() {
+        if (restoring) { return; }
         if (!$('#Grid').length) { return; }
         try {
             sessionStorage.setItem(storageKey(), String(window.scrollY));
@@ -28,18 +33,19 @@
 
         // バリデーションエラー誘導（scroll_to_error.js）との競合を避けるため、
         // エラー表示中はスクロール位置の復元を行わない
-        if ($('label.error:visible').length) { return; }
+        if ($('label.error:visible').length) { endRestore(); return; }
 
         var saved;
         try {
             saved = sessionStorage.getItem(storageKey());
         } catch (e) {
+            endRestore();
             return;
         }
-        if (saved === null) { return; }
+        if (saved === null) { endRestore(); return; }
 
         var top = parseInt(saved, 10);
-        if (isNaN(top)) { return; }
+        if (isNaN(top)) { endRestore(); return; }
 
         // pjax完了直後はレイアウト確定前のことがあり、1回のrAFでは文書の高さが
         // まだ足りずscrollToが暗黙にクランプされ復元位置がずれることがある（断続再現型）。
@@ -54,6 +60,8 @@
             var targetIsReachable = top <= maxScrollable + 1;
             if (!reachedTarget && targetIsReachable && attempt < RETRY_FRAMES) {
                 window.requestAnimationFrame(tryRestore);
+            } else {
+                endRestore();
             }
         }
         window.requestAnimationFrame(tryRestore);
@@ -91,7 +99,7 @@
             clearTimeout(timer);
             restoreScrollPosition();
         });
-        var timer = setTimeout(function () { observer.disconnect(); }, WAIT_GRID_TIMEOUT_MS);
+        var timer = setTimeout(function () { observer.disconnect(); endRestore(); }, WAIT_GRID_TIMEOUT_MS);
         observer.observe(document.body || document.documentElement, { childList: true, subtree: true });
     }
     restoreWhenGridReady();
