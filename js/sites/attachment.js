@@ -82,41 +82,7 @@
         $('<link rel="prefetch">').attr('href', url).appendTo('head');
     }
 
-    $(document).on('mouseenter', ITEM_SELECTOR, function () {
-        var links = getLinks($(this));
-        var text = links.$download.text() || '';
-        var fileName = text.split('　')[0].trim();
-        if (!PREVIEWABLE_PATTERN.test(fileName)) { return; }
-        prefetch(links.$show.attr('href'));
-    });
-
-    $(document).on('click', ITEM_SELECTOR, function (e) {
-        // プレビューは .show-file（プレビュー用アイコン）のクリックだけで開く。
-        // 項目の余白・ファイル名リンク・削除ボタンは既定動作のままにする（誤作動防止）。
-        if (!e.target.closest('.show-file')) { return; }
-
-        e.preventDefault();
-
-        var $item = $(this).closest(ITEM_SELECTOR);
-        var links = getLinks($item);
-        var text = links.$download.text() || '';
-        var fileName = text.split('　')[0].trim();
-
-        if (!PREVIEWABLE_PATTERN.test(fileName)) { return; }
-
-        var $overlay = ensureOverlay();
-
-        $overlay.addClass('is-loading');
-        previewOverlay.show();
-        $overlay.find('.attachment-preview-frame').attr('src', links.$show.attr('href'));
-
-        // hrefが取得できない等でiframeのloadが発火しない場合、is-loadingが永久に残る
-        // （スピナーが回り続ける）ため、タイムアウトで強制的に解除する
-        clearTimeout(previewLoadTimeoutTimer);
-        previewLoadTimeoutTimer = setTimeout(function () {
-            $overlay.removeClass('is-loading');
-        }, PREVIEW_LOAD_TIMEOUT_MS);
-    });
+    // プレビュー機能は一時停止中（誤作動の切り分けのため。再開時はこの行の後ろに戻す）
 
     });
 })();
