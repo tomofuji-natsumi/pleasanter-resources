@@ -93,7 +93,9 @@
     $(document).on('click', ITEM_SELECTOR, function (e) {
         // a.file-name（ファイル名リンク・プレビュー用アイコンリンク）のクリックは
         // これまで通りの既定動作（ダウンロード／別タブでの表示）のままにする。
-        if (e.target.closest(LINK_SELECTOR)) { return; }
+        // 削除ボタン（.delete-file）・プレビューアイコン（.show-file）も既定動作を優先させる。
+        // 項目の余白（タッチ領域）側にだけプレビューを割り当てるため、ここで除外する。
+        if (e.target.closest(LINK_SELECTOR + ', .delete-file, .show-file')) { return; }
 
         e.preventDefault();
 
