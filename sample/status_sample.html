@@ -44,12 +44,12 @@
       <div class="item"><p class="status-preparation">検討中</p><code>.status-preparation（200番台）</code></div>
       <div class="item"><p class="status-inprogress">対応中</p><code>.status-inprogress（300番台）</code></div>
       <div class="item"><p class="status-approval">承認待ち</p><code>.status-approval（400番台）</code></div>
-      <div class="item"><p class="status-accepted">検収・受入</p><code>.status-accepted（430）</code></div>
-      <div class="item"><p class="status-returned">差し戻し</p><code>.status-returned（401）</code></div>
-      <div class="item"><p class="status-final">最終工程</p><code>.status-final（値未割当）</code></div>
-      <div class="item"><p class="status-hold">保留</p><code>.status-hold（950・破線枠）</code></div>
-      <div class="item"><p class="status-completed">完了</p><code>.status-completed（900〜949）</code></div>
-      <div class="item"><p style="status-declined">失注</p><code>style="status-declined"（950〜999）</code></div>
+      <div class="item"><p class="status-accepted">検収・締結待ち</p><code>.status-accepted（430）</code></div>
+      <div class="item"><p class="status-returned">差し戻し</p><code>.status-returned（450）</code></div>
+      <div class="item"><p class="status-final">最終工程</p><code>.status-final（800番台）</code></div>
+      <div class="item"><p class="status-hold">保留</p><code>.status-hold（250・破線枠）</code></div>
+      <div class="item"><p class="status-completed">完了</p><code>.status-completed（900〜939）</code></div>
+      <div class="item"><p class="status-declined">失注</p><code>.status-declined（960〜990）</code></div>
       <div class="item"><p class="status-none">値なし</p><code>上記以外（既定色）</code></div>
     </div>
   </section>
@@ -61,9 +61,10 @@
       <div class="item"><span class="data link" data-selector="#ViewFilters__Status" data-value="200">検討中</span><code>data-value=200</code></div>
       <div class="item"><span class="data link" data-selector="#ViewFilters__Status" data-value="300">対応中</span><code>data-value=300</code></div>
       <div class="item"><span class="data link" data-selector="#ViewFilters__Status" data-value="400">承認待ち</span><code>data-value=400</code></div>
-      <div class="item"><span class="data link" data-selector="#ViewFilters__Status" data-value="401">差し戻し</span><code>data-value=401</code></div>
+      <div class="item"><span class="data link" data-selector="#ViewFilters__Status" data-value="450">差し戻し</span><code>data-value=450</code></div>
       <div class="item"><span class="data link" data-selector="#ViewFilters__Status" data-value="430">検収・締結待ち</span><code>data-value=430</code></div>
-      <div class="item"><span class="data link" data-selector="#ViewFilters__Status" data-value="950">保留</span><code>data-value=950</code></div>
+      <div class="item"><span class="data link" data-selector="#ViewFilters__Status" data-value="250">保留</span><code>data-value=250</code></div>
+      <div class="item"><span class="data link" data-selector="#ViewFilters__Status" data-value="800">最終工程</span><code>data-value=800</code></div>
       <div class="item"><span class="data link" data-selector="#ViewFilters__Status" data-value="900">完了</span><code>data-value=900</code></div>
       <div class="item"><span class="data link" data-selector="#ViewFilters__Status" data-value="960">失注</span><code>data-value=960</code></div>
       <div class="item"><span class="data link" data-selector="#ViewFilters__Other" data-value="1">値なし</span><code>Status 以外</code></div>
@@ -77,12 +78,12 @@
       <p class="status-preparation">準備・検討（200）</p>
       <p class="status-inprogress">対応中（300）</p>
       <p class="status-approval">承認待ち（400）</p>
-      <p class="status-returned">差し戻し（401）</p>
+      <p class="status-returned">差し戻し（450）</p>
       <p class="status-accepted">検収・締結待ち（430）</p>
-      <p class="status-final">最終工程（値未割当）</p>
-      <p class="status-hold">保留（950）</p>
+      <p class="status-final">最終工程（800）</p>
+      <p class="status-hold">保留（250）</p>
       <p class="status-completed">完了（900）</p>
-      <p style="status-declined">失注（960）</p>
+      <p class="status-declined">失注（960）</p>
       <p class="status-none">値なし</p>
     </div>
     <div class="strip" aria-hidden="true">
