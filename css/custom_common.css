@@ -2472,12 +2472,12 @@ tr.crosstab-row th {
    チェックボックス列
    ========================================================= */
 
-.grid .grid-row td:first-child {
+.grid:not([data-action="LinkTable"]) .grid-row td:first-child {
     padding: 0 !important;
     line-height: initial;
 }
 
-.grid .grid-row td:first-child .check-option,
+.grid:not([data-action="LinkTable"]) .grid-row td:first-child .check-option,
 .grid .grid-row td .check-option .check-icon {
     display: inline-flex !important;
     align-items: center;
