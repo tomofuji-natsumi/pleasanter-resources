@@ -159,11 +159,6 @@ tr.crosstab-row th {
     vertical-align: middle;
 }
 
-.grid .grid-title-body.focus-inform {
-    background-color: transparent !important;
-    border: none !important;
-}
-
 .grid markdown-field,
 .grid markdown-field .md-viewer {
     display: inline-flex !important;
