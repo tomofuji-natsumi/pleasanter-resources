@@ -338,6 +338,11 @@ button:has(.confirm-material-icons):active {
     margin-left: 0.3rem;
 }
 
+/* ハンバーガーの閉じるボタン（×）が「新規作成」の + アイコンに重ならないよう、上に余白を取る */
+#Header .hamburger-menubox #NewMenuContainer {
+    padding-top: 0.75rem;
+}
+
 #Header .hamburger-menubox .menubox a {
     color: var(--text-main);
     user-select: none;
