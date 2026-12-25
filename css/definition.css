@@ -254,47 +254,47 @@
       --status-declined-text: #5B1D26;
 
       /* ランク評価専用(統一ルールの対象外) */
-      --status-rank-e-bg: #F0F1F3;
-      --status-rank-e-border: #878B92;
+      --status-rank-e-bg: #F3EAFF;
+      --status-rank-e-border: #9F76CB;
       --status-rank-e-bg-hover: color-mix(in srgb, var(--status-rank-e-bg) 95%, black);
       --status-rank-e-border-hover: color-mix(in srgb, var(--status-rank-e-border) 90%, black);
-      --status-rank-e-text: #4A5260;
+      --status-rank-e-text: #543772;
 
-      --status-rank-d-bg: #F2F3FE;
-      --status-rank-d-border: #868BAA;
+      --status-rank-d-bg: #E6EFFE;
+      --status-rank-d-border: #5C8CDA;
       --status-rank-d-bg-hover: color-mix(in srgb, var(--status-rank-d-bg) 95%, black);
       --status-rank-d-border-hover: color-mix(in srgb, var(--status-rank-d-border) 90%, black);
-      --status-rank-d-text: #323479;
+      --status-rank-d-text: #25467D;
 
-      --status-rank-c-bg: #E0F6FE;
-      --status-rank-c-border: #3994AF;
+      --status-rank-c-bg: #D4F6FA;
+      --status-rank-c-border: #099EAB;
       --status-rank-c-bg-hover: color-mix(in srgb, var(--status-rank-c-bg) 95%, black);
       --status-rank-c-border-hover: color-mix(in srgb, var(--status-rank-c-border) 90%, black);
-      --status-rank-c-text: #0E4C5D;
+      --status-rank-c-text: #015259;
 
-      --status-rank-b-bg: #FFF5E2;
-      --status-rank-b-border: #BB8243;
+      --status-rank-b-bg: #DFF6E2;
+      --status-rank-b-border: #48A260;
       --status-rank-b-bg-hover: color-mix(in srgb, var(--status-rank-b-bg) 95%, black);
       --status-rank-b-border-hover: color-mix(in srgb, var(--status-rank-b-border) 90%, black);
-      --status-rank-b-text: #81500F;
+      --status-rank-b-text: #115629;
 
-      --status-rank-a-bg: #F8EDFC;
-      --status-rank-a-border: #A979B7;
+      --status-rank-a-bg: #FEE9E2;
+      --status-rank-a-border: #CD6E4C;
       --status-rank-a-bg-hover: color-mix(in srgb, var(--status-rank-a-bg) 95%, black);
       --status-rank-a-border-hover: color-mix(in srgb, var(--status-rank-a-border) 90%, black);
-      --status-rank-a-text: #600875;
+      --status-rank-a-text: #733119;
 
-      --status-rank-s-bg: #F3F2E4;
-      --status-rank-s-border: #948A46;
+      --status-rank-s-bg: #FFEDAE;
+      --status-rank-s-border: #DDA700;
       --status-rank-s-bg-hover: color-mix(in srgb, var(--status-rank-s-bg) 95%, black);
       --status-rank-s-border-hover: color-mix(in srgb, var(--status-rank-s-border) 90%, black);
-      --status-rank-s-text: #554B00;
+      --status-rank-s-text: #594500;
 
-      --status-rank-x-bg: #FFECE8;
-      --status-rank-x-border: #BF7668;
+      --status-rank-x-bg: #F0F1F3;
+      --status-rank-x-border: #878B92;
       --status-rank-x-bg-hover: color-mix(in srgb, var(--status-rank-x-bg) 95%, black);
       --status-rank-x-border-hover: color-mix(in srgb, var(--status-rank-x-border) 90%, black);
-      --status-rank-x-text: #8A1D0B;
+      --status-rank-x-text: #4A5260;
 
     /* =========================================================
        9. カレンダー
