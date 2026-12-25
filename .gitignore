@@ -3,3 +3,9 @@
 sample/Pleasanter_1.5.8.9.json
 gitignore/
 sample/site-sample/
+.claude/
+.claude-cache/
+.claude-artifacts/
+graph.json
+GRAPH_REPORT.md
+__pycache__/
