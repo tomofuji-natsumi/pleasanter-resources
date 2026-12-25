@@ -2,6 +2,11 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## 参照資料
+
+- Pleasanter の概要・用語・作業前提（Claude 向け）: [.claude/docs/pleasanter-overview.md](.claude/docs/pleasanter-overview.md)
+- 人間向けの解説（読み込みの流れ・テンプレート・CSS・検証ツール）: [docs/README.md](docs/README.md)
+
 ## リポジトリの性格
 
 Pleasanter（ノーコード業務アプリ基盤）のカスタマイズ資産置き場。ビルド・テスト・パッケージマネージャは一切無い。
@@ -200,11 +205,19 @@ python font/NotoSansJP-Regular_Original/build_font.py
 `css/` 側のトークン・ベーススタイルと共有する形にしている（旧: 全ルールを`tenant.css`に
 自己完結でコピーしていたが、`base.css`とほぼ全重複だったため整理済み）。
 
----
+## 共通の除外対象（全スキル共通）
+
+以下は解析・レビュー・検索の対象外とする。スキルの種類によらず、Grep/Glob/Read前にまず除外する。
+
+- `node_modules/`, `bin/`, `obj/`, `dist/`, `.git/`, `.claude-cache/`（キャッシュの実体なので通常は要約のみ参照）
+- 画像・バイナリ・フォント等の非テキストファイル
+- `*.min.js`, `*.min.css` 等のビルド生成物
+- ロックファイル（`package-lock.json`, `yarn.lock` 等）は依存関係図の対象外
+- `Claude Code スキル導入ガイド.md`、`skill-pack-cheatsheet.html`、`skill-pack-cheatsheet.png`（ユーザー向けの説明資料であり、コード解析・レビューの対象ではない）
 
 ## Graphify Knowledge Graph
 
-If `graph.json` and `GRAPH_REPORT.md` exist at the project root, consult them
+If `.claude-artifacts/graph.json` and `.claude-artifacts/GRAPH_REPORT.md` exist at the project root, consult them
 before using Grep/Glob for file or dependency searches.
 
 If they don't exist yet, or the codebase has changed significantly since they
@@ -221,7 +234,7 @@ run Context Caching first to (re)generate it, then proceed.
 
 ## Log & Trace Analyzer — Incident History
 
-Before investigating a new error or exception, check whether `INCIDENT_LOG.md`
+Before investigating a new error or exception, check whether `.claude-artifacts/INCIDENT_LOG.md`
 exists at the project root. If it does, consult it first to check for a similar
 past incident before starting a fresh investigation.
 
@@ -233,8 +246,7 @@ the same feature and update it rather than creating a duplicate.
 
 ## Security Scanner — Vulnerability History
 
-Before reviewing new code for security issues, check whether `VULNERABILITY_LOG.md`
+Before reviewing new code for security issues, check whether `.claude-artifacts/VULNERABILITY_LOG.md`
 exists at the project root. If it does, consult it first to check whether the same
 vulnerability pattern has appeared elsewhere in the codebase before starting a
 fresh review.
-
