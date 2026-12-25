@@ -10,21 +10,24 @@
 #
 # 使い方:
 #   python tools/purge_jsdelivr.py css/custom_common.css js/common/icon.js
+#   python tools/purge_jsdelivr.py --branch develop js/common/icon.js
+#   --branch を省略すると main を purge する。
 
+import argparse
 import json
 import sys
 import urllib.error
 import urllib.request
 
 REPO = "tomofuji-natsumi/pleasanter-resources"
-BRANCH = "main"
+DEFAULT_BRANCH = "main"
 PURGE_BASE = "https://purge.jsdelivr.net/gh"
 USER_AGENT = "pleasanter-cache-purge/1.0"
 
 
-def purge(path):
+def purge(path, branch):
     """1ファイル分の purge を送り、結果の status を返す。"""
-    url = f"{PURGE_BASE}/{REPO}@{BRANCH}/{path.lstrip('/')}"
+    url = f"{PURGE_BASE}/{REPO}@{branch}/{path.lstrip('/')}"
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     try:
         with urllib.request.urlopen(req, timeout=30) as res:
@@ -36,13 +39,14 @@ def purge(path):
 
 
 def main(argv):
-    if not argv:
-        print("使い方: python tools/purge_jsdelivr.py <path> [<path> ...]", file=sys.stderr)
-        return 2
+    parser = argparse.ArgumentParser(description="jsdelivr のキャッシュを purge する。")
+    parser.add_argument("-b", "--branch", default=DEFAULT_BRANCH, help="対象ブランチ（既定: %(default)s）")
+    parser.add_argument("paths", nargs="+", metavar="path", help="purge するファイルのパス")
+    args = parser.parse_args(argv)
     failed = 0
-    for path in argv:
-        status = purge(path)
-        print(f"{status}\t{path}")
+    for path in args.paths:
+        status = purge(path, args.branch)
+        print(f"{status}\t{args.branch}\t{path}")
         if status != "finished":
             failed += 1
     return 1 if failed else 0
