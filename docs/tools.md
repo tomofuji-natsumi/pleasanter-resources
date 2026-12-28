@@ -41,6 +41,14 @@ python font/NotoSansJP-Regular_Original/build_font.py
 
 `pip install fonttools` が必要です。出力は TTF 固定です（woff2 は pdfme/fontkit 埋め込み時に Acrobat が警告を出すため）。文字を足すときは `build_font.py` の `EXTRA_CHARS` に追記し、`NotoSansJP-Regular_Charset.md` も更新してください。
 
+## jsDelivr のキャッシュ削除
+
+```powershell
+python tools/purge_jsdelivr.py css/custom_common.css js/common/icon.js
+```
+
+push 後に即時反映させたいときに使います。`--branch` を省略すると `main` が対象です。
+
 ## 確認の範囲
 
 ローカルで確認できるのは構文までです。実際の動作は Pleasanter の実機で確認してください。

@@ -43,12 +43,14 @@ Pleasanter サイト設定（SitePackage の Scripts / Htmls）
 以下はどのマニフェストからも参照されていません。個別サイトへの手貼り用、またはテーマ差し替え用の予備なので、消さないでください。
 
 - `js/common/`: `empty_grid_message.js`, `lock_save_during_upload.js`, `prevent_double_submit.js`, `scroll_to_top.js`
-- `js/sites/`: `comment_color.js`, `get_record_data.js`, `message_output.js`
+- `js/sites/`: `comment_color.js`, `get_record_data.js`, `message_output.js`, `scroll_to_error.js`（不具合のため無効化中。理由と再有効化の手順はファイル冒頭のコメント）
 - `css/`: `custom_cherry.css`
 
 ## readonly_tenant（テナント画面）
 
 - `loader_tenant.js` が jQuery → critical CSS → `theme-ready` の順で初期化し、`js/loader_folders.js` を読む。
 - `loader_folders.js` は `manifest_folder.json` を読み、フォルダ画面と同じスクリプトをテナント画面にも適用する。
+- `loader_folders.js` が公開する入口は 2 つ。`window.runTenantScripts()`（初回読み込み）と `window.reapplyFolderScripts()`（`pjax:complete` ごとの再適用。読み込み済みは飛ばし、失敗した分だけ再試行する）。
+- 多重実行は `loader_tenant.js` の `__running` / `__pending` で防ぐ。
 - スクリプトの挿入に `$.getScript` は使わない（`cache:false` により毎回キャッシュを外れるため）。`<script>` 要素を自前で挿入し、`async = false` で記載順を保つ。
-- テナントの CSS は `tenant.css` が担当する。Pleasanter のテナント設定「スタイル」欄に直書きする運用のため、`css/` の相対パスは効かず、絶対 CDN URL で `@import` する。
+- テナントの CSS は `tenant.css` が担当する。Pleasanter のテナント設定「スタイル」欄に直書きする運用のため、`css/` の相対パスは効かず、絶対 CDN URL で `@import` する（現在は `definition.css` と `custom_common.css`。実機確認済み: 2026-09-24）。

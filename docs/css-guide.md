@@ -3,10 +3,11 @@
 ## ファイル構成
 
 - `css/definition.css`: `:root` のデザイントークン（oklch / color-mix ベース）。色はここだけで定義し、各 CSS は変数参照のみにします。
-- `css/definition_cherry.css`: `--primary` が違う別テーマ。`custom_cherry.css` が自分で `@import` します。
+- `css/definition_cherry.css`: `--primary` が違う別テーマ。`custom_cherry.css` が自分で `@import` します（`custom_common.css` は import せず、テンプレートの `<link>` に任せます）。
 - `css/custom_common.css` / `css/custom_cherry.css`: **自動生成物。直接編集しないでください。**
-- `css/common/*.css`: 生成元。`custom_common.css` に束ねられます。
+- `css/common/*.css`: 生成元。`@import` の段数を増やさないよう `custom_common.css` に束ねます。
 - `css/sites/*.css`: 画面種別ごとの CSS。マニフェストの `Css` カテゴリから読みます。
+- `css/custom_folders.css`: フォルダ画面用。`manifest_folder.json` の `Css.All` から読みます。
 - `css/status振り分け.md`: ステータス値（100〜900 番台）と `--status-*` 変数の対応表。ステータス色を変えるときは必ずこの表に従います。
 
 ## 再生成のコマンド
