@@ -1,0 +1,77 @@
+# 既定：テキストは LF に統一（Windows でも LF でチェックアウト）
+* text=auto eol=lf
+
+# Windows の cmd で実行するバッチは CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# C# 系は CRLF
+*.cs text eol=crlf
+*.cshtml text eol=crlf
+*.razor text eol=crlf
+*.sln text eol=crlf
+*.csproj text eol=crlf
+
+# バイナリ（改行変換・差分化をしない）
+# 画像・デザイン
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.bmp binary
+*.tif binary
+*.tiff binary
+*.heic binary
+*.avif binary
+*.psd binary
+*.ai binary
+*.eps binary
+*.indd binary
+*.fig binary
+*.sketch binary
+# 文書・Office
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.xlsx binary
+*.xls binary
+*.xlsm binary
+# 音声・動画
+*.mp4 binary
+*.mov binary
+*.avi binary
+*.mkv binary
+*.mp3 binary
+*.wav binary
+*.m4a binary
+*.flac binary
+*.ogg binary
+# 圧縮・パッケージ
+*.zip binary
+*.7z binary
+*.gz binary
+*.rar binary
+*.cab binary
+*.nupkg binary
+# 実行・.NET ライブラリ・インストーラー
+*.exe binary
+*.dll binary
+*.pdb binary
+*.msi binary
+*.iso binary
+*.img binary
+*.dmg binary
+# フォント
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.eot binary
+# データベース
+*.db binary
+*.sqlite binary
+*.mdb binary
+*.accdb binary

@@ -1,0 +1,5 @@
+# worktree 作成時に、Git 管理外のファイルを worktree へコピーする一覧（記法は .gitignore と同じ）。
+# .gitignore にも載っているファイルだけが対象。小さい設定ファイルだけを書く。
+# node_modules は書かない（巨大なため。worktree 側で install する）。実値の入った秘密情報は書かない。
+# 例（.gitignore にも載せたうえで、実値のない雛形だけを対象にする）:
+# config/local.example.json

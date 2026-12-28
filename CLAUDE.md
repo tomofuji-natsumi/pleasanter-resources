@@ -6,6 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - Pleasanter の概要・用語・作業前提（Claude 向け）: [.claude/docs/pleasanter-overview.md](.claude/docs/pleasanter-overview.md)
 - 人間向けの解説（読み込みの流れ・テンプレート・CSS・検証ツール）: [docs/README.md](docs/README.md)
+- 全体像・所在・規約を調べる順序: `.claude/docs/context-lookup.md`
 
 ## リポジトリの性格
 
@@ -29,6 +30,16 @@ Htmls/Scripts の評価順序が保証されないため、各所にフォール
 - `readonly_tenant/tenant.css` の `@import` 絶対URL（CSSは `window.__pleasanterCdnBase` を参照できないため、ここだけ手動で書き換える必要がある。詳細は readonly_tenant/ セクション参照）
 
 jsdelivr はブランチ指定でもキャッシュするため、反映確認時はキャッシュ遅延を考慮する。
+即時反映が必要な場合は push 後に `tools/purge_jsdelivr.py` で purge する（`--branch` 省略時は `main`）:
+
+```bash
+python tools/purge_jsdelivr.py css/custom_common.css js/common/icon.js
+```
+
+**このリポジトリは公開されている。** `sample/site-sample/`（サイトの実出力）・`gitignore/`（社内メモ）は
+`.gitignore` の除外を外さないこと。
+
+## 検証
 
 検証手段は「Pleasanter 実機で動かす」しか無い。ローカルで確認できるのは構文だけ。
 **`node` は未導入の環境を前提とする**ため、`node --check` ではなく `tools/check_js_syntax.py`
@@ -88,13 +99,15 @@ Pleasanter サイト設定（SitePackage JSON の Scripts / Htmls セクショ�
 ### マニフェスト未登録のファイル
 
 `js/common/empty_grid_message.js`, `lock_save_during_upload.js`, `prevent_double_submit.js`, `scroll_to_top.js`,
-`js/sites/comment_color.js`, `get_record_data.js`, `message_output.js`, `css/custom_cherry.css` は
+`js/sites/comment_color.js`, `get_record_data.js`, `message_output.js`, `scroll_to_error.js`, `css/custom_cherry.css` は
 どのマニフェストからも参照されていない。個別サイトに手貼りする／テーマ差し替え用の予備であり、消さないこと。
+`scroll_to_error.js` は不具合のため無効化中（理由と再有効化の手順はファイル冒頭のコメント）。
 
 ## サイトパッケージテンプレート（git 管理外）
 
 `記録テーブル_テンプレート.json` / `フォルダ_テンプレート.json` は Pleasanter のサイトパッケージエクスポート。
-`.gitignore` 済みで**リポジトリには含まれない**（ローカル作業ファイル。実測で全行 CRLF、BOM 無し）。
+`sample/site-sample/` 配下などに置くローカル作業ファイルで、**リポジトリには含めない**
+（実測で全行 CRLF、BOM 無し）。記録テーブル側はエクスポート日時つきのファイル名の場合がある。
 
 - `Sites[0].SiteSettings.Scripts[].Body`（JS）は `js/loader_site.js`（記録テーブル）/
   `js/loader_folders.js`（フォルダ）を `<script>` 要素で読み込むだけの薄いスタブ。
@@ -126,6 +139,7 @@ Pleasanter サイト設定（SitePackage JSON の Scripts / Htmls セクショ�
   python tools/build_css_common.py
   ```
 - `css/sites/*.css` … 画面種別ごと。マニフェストの `Css` カテゴリから読む。
+- `css/custom_folders.css` … フォルダ画面用。`manifest_folder.json` の `Css.All` から読む。
 - `css/status振り分け.md` … ステータス値（100〜900番台）と `--status-*` 変数の対応表。
   ステータス色を触るときは必ずこの表に従う。
 
@@ -215,38 +229,9 @@ python font/NotoSansJP-Regular_Original/build_font.py
 - ロックファイル（`package-lock.json`, `yarn.lock` 等）は依存関係図の対象外
 - `Claude Code スキル導入ガイド.md`、`skill-pack-cheatsheet.html`、`skill-pack-cheatsheet.png`（ユーザー向けの説明資料であり、コード解析・レビューの対象ではない）
 
-## Graphify Knowledge Graph
+## 調査前に確認する記録
 
-If `.claude-artifacts/graph.json` and `.claude-artifacts/GRAPH_REPORT.md` exist at the project root, consult them
-before using Grep/Glob for file or dependency searches.
-
-If they don't exist yet, or the codebase has changed significantly since they
-were generated, run Graphify first to (re)generate them, then proceed.
-
-## Context Caching
-
-If `.claude-cache/` exists at the project root, consult `.claude-cache/summary.md`
-(and the relevant `.claude-cache/<name>.json`) before reading the full conventions
-in `_shared/` (coding-conventions.md / api-spec.md / naming-rules.md).
-
-If `.claude-cache/` doesn't exist yet, or is older than the files under `_shared/`,
-run Context Caching first to (re)generate it, then proceed.
-
-## Log & Trace Analyzer — Incident History
-
-Before investigating a new error or exception, check whether `.claude-artifacts/INCIDENT_LOG.md`
-exists at the project root. If it does, consult it first to check for a similar
-past incident before starting a fresh investigation.
-
-## Test Scenario Generator — Generated Tests
-
-Generated E2E test code lives under `tests/generated/`. Before writing a new
-E2E test for a feature, check `tests/generated/` for an existing test covering
-the same feature and update it rather than creating a duplicate.
-
-## Security Scanner — Vulnerability History
-
-Before reviewing new code for security issues, check whether `.claude-artifacts/VULNERABILITY_LOG.md`
-exists at the project root. If it does, consult it first to check whether the same
-vulnerability pattern has appeared elsewhere in the codebase before starting a
-fresh review.
+- 構成: `.claude-cache/repo-map.md`
+- エラー調査の前: `.claude-artifacts/INCIDENT_LOG.md`（あれば）
+- セキュリティ確認の前: `.claude-artifacts/VULNERABILITY_LOG.md`（あれば）
+- E2E テストを書く前: `tests/generated/`（あれば。同じ機能は既存を更新する）

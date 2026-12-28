@@ -1,0 +1,27 @@
+# エディタが保存するときの改行と文字コードを決める（.gitattributes と同じ分け方にそろえる）。
+root = true
+
+[*]
+end_of_line = lf
+insert_final_newline = true
+
+# Web・設定・ドキュメントは BOM なしの UTF-8
+[*.{md,json,html,css,js,ts,vue,py,sql,sh,yml,yaml}]
+charset = utf-8
+
+# Web のコードは 2 スペース（_shared/coding-conventions.md の規定）
+[*.{js,mjs,cjs,ts,vue}]
+indent_style = space
+indent_size = 2
+
+# .bat / .cmd は CRLF（Windows の cmd で実行するため）。.ps1 は CRLF、BOM 付き（BOM なしだと日本語環境で文字化けする）
+[*.{bat,cmd}]
+end_of_line = crlf
+
+[*.ps1]
+end_of_line = crlf
+charset = utf-8-bom
+
+# C# は CRLF。文字コード（BOM の有無）は、プロジェクトの既存ファイルに合わせて、ここに足す
+[*.{cs,cshtml,razor,sln,csproj}]
+end_of_line = crlf

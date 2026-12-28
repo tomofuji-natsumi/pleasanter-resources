@@ -1,11 +1,120 @@
+# 依存物
+node_modules/
+/vendor/
+
+# ビルド生成物
+dist/
+/out/
+.output/
+.nuxt/
+.cache/
+coverage/
+__pycache__/
+.venv/
+*.pyc
+bin/
+obj/
+build/
+TestResults/
+*.tsbuildinfo
+.eslintcache
+playwright-report/
+test-results/
+*.map
+
+# 秘密情報
+.env
+.env.*
+!.env.example
+secrets.json
+*.pfx
+*.p12
+*.pem
+*.key
+*.crt
+*.cer
+env.json
+env.*.json
+secrets.*.json
+*.secrets.json
+credentials
+credentials.json
+credentials.yml
+credentials.yaml
+.git-credentials
+.npmrc
+*.kdbx
+# 導入先ですでに追跡している appsettings.*.json は、この指定では外れない（追跡の有無を確認する）
+appsettings.*.json
+*.env
+!.env.example
+secrets.yml
+secrets.yaml
+secrets.toml
+*.secrets.yml
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+*.ppk
+*.jks
+*.keystore
+*.tfvars
+.netrc
+.pypirc
+.credentials.json
+testsettings.json
+
+# ローカルの DB ファイル
+# 共有するシード DB がある場合は、該当ファイルを `!` で除外から戻す
+*.db
+*.sqlite
+
+# Claude Code のキャッシュ・退避・ローカル設定
+.claude-cache/
+.claude-artifacts/backup/
+.claude-artifacts/session-insights/
+.claude/settings.local.json
+
+# Claude Code の生成レポート・再生成可能なデータ
+.claude-artifacts/test-report/
+.claude-artifacts/reports/
+# 脆弱性の場所や障害の内容を含む台帳と、実行ログ
+.claude-artifacts/INCIDENT_LOG.md
+.claude-artifacts/VULNERABILITY_LOG.md
+.claude-artifacts/session-cleanup-logs/
+
+# UI 試作（本番ではないレイアウト案）。見本（styles/layouts/）は除外しない
+styles/layout-drafts/*
+assets/layout-drafts/
+
+# IDE・OS・ログ
+.vs/
+.idea/
+*.user
+*.suo
+*.log
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+*.bak
+# install.py の退避（ファイルと、旧版の退避フォルダ）
+*.bak-*
+*.bak-*/
+
+# Claude Code のローカル専用ファイル・worktree・計画書
+CLAUDE.local.md
+.claude/worktrees/
+.claude-artifacts/plans/
+
+# このプロジェクト固有（公開リポジトリのため、実データ・社内文書・ローカル設定は含めない）
 記録テーブル_テンプレート.json
 フォルダ_テンプレート.json
 sample/Pleasanter_1.5.8.9.json
-gitignore/
 sample/site-sample/
+gitignore/
 .claude/
-.claude-cache/
 .claude-artifacts/
 graph.json
 GRAPH_REPORT.md
-__pycache__/
